@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vyshnov Traders - Your Trusted Partner for Industrial Supplies</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Font (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f6; /* A very light, clean gray */
+            color: #333;
+        }
+
+        /* Base class for all page content sections */
+        .page-content {
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        /* Class to show the active page */
+        .page-content.active {
+            display: block;
+        }
+
+        /* Style for the active navigation link */
+        .nav-link.active {
+            color: #2563eb; /* blue-600 */
+            font-weight: 600;
+            border-bottom: 2px solid #2563eb;
+        }
+        
+        .nav-link {
+            transition: all 0.2s ease-in-out;
+            border-bottom: 2px solid transparent;
+            cursor: pointer; /* Added for clarity */
+        }
+        .nav-link:hover {
+            color: #3b82f6; /* blue-500 */
+        }
+
+        /* Simple fade-in animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Form focus styles */
+        .form-input {
+            @apply w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm transition duration-150 ease-in-out;
+            @apply focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none;
+        }
+        
+        /* Custom button style for high-vis CTA */
+        .cta-button {
+             @apply px-8 py-3 text-lg font-semibold text-white bg-blue-600 rounded-lg shadow-md;
+             @apply hover:bg-blue-700 transition duration-200 ease-in-out transform hover:-translate-y-0.5;
+             @apply disabled:bg-gray-400 disabled:cursor-not-allowed;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo / Company Name -->
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-2xl font-bold text-blue-700" data-page="home">
+                        Vyshnov Traders
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a class="nav-link active" data-page="home">Home</a>
+                    <a class="nav-link" data-page="about">About Us</a>
+                    <a class="nav-link" data-page="products">Products</a>
+                    <a class="nav-link" data-page="contact">Contact Us</a>
+                    <button data-page="contact" class="get-quote-btn ml-4 px-5 py-2 font-medium text-white bg-blue-600 rounded-lg shadow hover:bg-blue-700 transition duration-200">
+                        Get a Quote
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-blue-600 focus:outline-none">
+                        <svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu (Dropdown) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg border-t border-gray-200">
+            <a class="nav-link-mobile block w-full px-5 py-4 text-base font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-600" data-page="home">Home</a>
+            <a class="nav-link-mobile block w-full px-5 py-4 text-base font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-600" data-page="about">About Us</a>
+            <a class="nav-link-mobile block w-full px-5 py-4 text-base font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-600" data-page="products">Products</a>
+            <a class="nav-link-mobile block w-full px-5 py-4 text-base font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-600" data-page="contact">Contact Us</a>
+            <div class="p-4">
+                 <button data-page="contact" class="get-quote-btn w-full px-5 py-3 font-medium text-white bg-blue-600 rounded-lg shadow hover:bg-blue-700 transition duration-200">
+                    Get a Quote
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto p-4 sm:p-6 lg:p-8 min-h-[calc(100vh-280px)]">
+
+        <!-- ===== Page: Home ===== -->
+        <section id="page-home" class="page-content active">
+            
+            <!-- Hero Section -->
+            <div class="relative bg-gradient-to-r from-blue-700 to-blue-900 text-white p-10 md:p-16 lg:p-20 rounded-xl shadow-2xl overflow-hidden text-center">
+                <h1 class="text-4xl md:text-5xl font-bold leading-tight">Vyshnov Traders: Your Trusted Partner for Industrial Supplies</h1>
+                <p class="mt-6 text-xl md:text-2xl text-blue-100 max-w-4xl mx-auto">
+                    High-Quality Belts, Sprockets, Chains, Bearings, and More. We Keep Your Operations Running.
+                </p>
+                <button data-page="contact" class="get-quote-btn mt-10 px-10 py-4 text-lg font-bold text-blue-900 bg-yellow-400 rounded-lg shadow-lg hover:bg-yellow-300 transition duration-300 transform hover:scale-105">
+                    Send an Inquiry
+                </button>
+            </div>
+
+            <!-- Key Product Categories -->
+            <section class="mt-12 lg:mt-16">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Our Main Product Categories</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Category Card 1 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 text-center">
+                        <h3 class="text-2xl font-semibold text-blue-700">Industrial Belts</h3>
+                        <p class="mt-3 text-gray-600">V-Belts, Timing Belts, Conveyor Belts, Flat Belts, and Ribbed Belts for all applications.</p>
+                        <a data-page="products" class="nav-link inline-block mt-5 font-medium text-blue-600 hover:underline">View Details &rarr;</a>
+                    </div>
+                    <!-- Category Card 2 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 text-center">
+                        <h3 class="text-2xl font-semibold text-blue-700">Sprockets & Chains</h3>
+                        <p class="mt-3 text-gray-600">Durable Roller Chains, Pulleys, Couplings, and Sprockets in Simplex, Duplex, & Triplex.</p>
+                        <a data-page="products" class="nav-link inline-block mt-5 font-medium text-blue-600 hover:underline">View Details &rarr;</a>
+                    </div>
+                    <!-- Category Card 3 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 text-center">
+                        <h3 class="text-2xl font-semibold text-blue-700">Bearings</h3>
+                        <p class="mt-3 text-gray-600">Precision Ball Bearings, Roller Bearings, Needle Bearings, and Mounted Pillow Blocks.</p>
+                        <a data-page="products" class="nav-link inline-block mt-5 font-medium text-blue-600 hover:underline">View Details &rarr;</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Choose Us? -->
+            <section class="mt-12 lg:mt-16 bg-white p-10 lg:p-12 rounded-xl shadow-lg">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-10">Why Choose Us?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="text-center">
+                        <div class="flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-full mx-auto mb-4">
+                            <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900">Genuine Products</h4>
+                        <p class="mt-2 text-gray-600">We only source and supply 100% genuine parts from trusted manufacturers.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="text-center">
+                        <div class="flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-full mx-auto mb-4">
+                            <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0l.879-.659M12 2.25A2.25 2.25 0 009.75 4.5v1.83l.879.659c1.171.879 3.07.879 4.242 0l.879-.659V4.5A2.25 2.25 0 0012 2.25z" /></svg>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900">Competitive Pricing</h4>
+                        <p class="mt-2 text-gray-600">Our efficient sourcing model allows us to offer you the best prices.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="text-center">
+                        <div class="flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-full mx-auto mb-4">
+                            <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z" /></svg>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900">Wide Inventory</h4>
+                        <p class="mt-2 text-gray-600">Access to a vast range of industrial MRO supplies, all in one place.</p>
+                    </div>
+                    <!-- Feature 4 -->
+                    <div class="text-center">
+                        <div class="flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-full mx-auto mb-4">
+                            <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.992-3.182m-13.992 3.182a8.25 8.25 0 0113.992-3.182m0 0v-4.992m0 0h-4.992m4.993 0l-3.181-3.183a8.25 8.25 0 00-13.992 3.182m13.992-3.182a8.25 8.25 0 01-13.992 3.182m0 0V9.348m0 0h4.992m-4.993 0l3.181-3.183a8.25 8.25 0 0113.992-3.182" /></svg>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900">Reliable Service</h4>
+                        <p class="mt-2 text-gray-600">Fast quotes, on-time delivery, and expert support you can count on.</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ===== Page: About Us ===== -->
+        <section id="page-about" class="page-content">
+            <div class="bg-white p-10 lg:p-12 rounded-xl shadow-lg max-w-4xl mx-auto">
+                <h1 class="text-4xl font-bold text-gray-900 mb-8">About Vyshnov Traders</h1>
+                <div class="text-lg text-gray-700 space-y-6">
+                    <p>
+                        Vyshnov Traders is a premier B2B (business-to-business) supplier and dealer specializing in a comprehensive range of industrial items, mechanical parts, and MRO (Maintenance, Repair, and Operations) supplies. We are dedicated to being the reliable backbone for manufacturers, processing plants, and maintenance teams, ensuring your operations run smoothly without interruption.
+                    </p>
+                    
+                    <h2 class="text-3xl font-semibold text-blue-700 pt-6 mb-4">Our Mission</h2>
+                    <blockquote class="border-l-4 border-blue-600 pl-6 py-2">
+                        <p class="text-xl italic text-gray-800">
+                            "To be the most reliable one-stop solution for all industrial MRO needs, providing quality products and expert service to our partners."
+                        </p>
+                    </blockquote>
+                    
+                    <h2 class="text-3xl font-semibold text-blue-700 pt-6 mb-4">Our Expertise</h2>
+                    <p>
+                        With years of experience in the industry, our team possesses deep expertise in sourcing the right parts for any industrial application. We understand the critical nature of your work and the high cost of downtime. That's why we partner with you to identify the exact components you need, from standard replacements to hard-to-find items, and deliver them with efficiency and precision.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Page: Products ===== -->
+        <section id="page-products" class="page-content">
+            <div class="bg-white p-10 lg:p-12 rounded-xl shadow-lg">
+                <h1 class="text-4xl font-bold text-gray-900 mb-10 text-center">Our Materials & Products</h1>
+                
+                <!-- Product Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    
+                    <!-- Category 1: Industrial Belts -->
+                    <div>
+                        <h2 class="text-2xl font-semibold text-blue-800 mb-4 pb-2 border-b-2 border-blue-200">
+                            Industrial Belts
+                        </h2>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2 text-base">
+                            <li>V-Belts</li>
+                            <li>Timing Belts</li>
+                            <li>Conveyor Belts</li>
+                            <li>Flat Belts</li>
+                            <li>Ribbed Belts</li>
+                        </ul>
+                    </div>
+
+                    <!-- Category 2: Power Transmission -->
+                    <div>
+                        <h2 class="text-2xl font-semibold text-blue-800 mb-4 pb-2 border-b-2 border-blue-200">
+                            Power Transmission
+                        </h2>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2 text-base">
+                            <li>Sprockets (Simplex, Duplex, Triplex)</li>
+                            <li>Roller Chains</li>
+                            <li>Pulleys (V-Belt Pulleys, Timing Pulleys)</li>
+                            <li>Couplings (Jaw, Gear, Pin Bush)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Category 3: Bearings -->
+                    <div>
+                        <h2 class="text-2xl font-semibold text-blue-800 mb-4 pb-2 border-b-2 border-blue-200">
+                            Bearings
+                        </h2>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2 text-base">
+                            <li>Ball Bearings</li>
+                            <li>Roller Bearings</li>
+                            <li>Needle Bearings</li>
+                            <li>Mounted Units (Pillow Blocks)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Category 4: Other Supplies -->
+                    <div>
+                        <h2 class="text-2xl font-semibold text-blue-800 mb-4 pb-2 border-b-2 border-blue-200">
+                            Other Industrial Supplies
+                        </h2>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2 text-base">
+                            <li>Gears & Racks</li>
+                            <li>Bushings</li>
+                            <li>Industrial Adhesives & Sealants</li>
+                            <li>Fasteners & Hardware</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- Product Note -->
+                <div class="mt-12 text-center bg-blue-50 p-6 rounded-lg border border-blue-200">
+                    <p class="font-medium text-lg text-blue-800">
+                        This is not a complete list. Please contact us for any specific item you require.
+                    </V>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Page: Contact Us ===== -->
+        <section id="page-contact" class="page-content">
+            <div class="bg-white p-10 lg:p-12 rounded-xl shadow-lg max-w-5xl mx-auto">
+                <h1 class="text-4xl font-bold text-gray-900 mb-8 text-center">Get in Touch</h1>
+                <p class="text-center text-lg text-gray-600 max-w-2xl mx-auto mb-10">
+                    We're ready to help. Send us your requirements, and our team will get back to you with a competitive quote.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    
+                    <!-- Contact Information -->
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl font-semibold text-blue-700">Phone Number</h3>
+                            <p class="text-lg text-gray-700 mt-1">9346097701</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-blue-700">Email</h3>
+                            <p class="text-lg text-gray-700 mt-1">purchaseav43@gmail.com</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-blue-700">Business Address</h3>
+                            <p class="text-lg text-gray-700 mt-1">Balnagar, Secunderabad</p>
+                        </div>
+                    </div>
+
+                    <!-- 
+                      UPDATED: The form tag no longer needs 'action' or 'method'
+                      since JavaScript is handling the submission.
+                    -->
+                    <form id="contact-form" class="space-y-5">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                            <input type="text" id="name" name="name" class="form-input" required>
+                        </div>
+                        <div>
+                            <label for="company" class="block text-sm font-medium text-gray-700 mb-1">Company Name</label>
+                            <input type="text" id="company" name="company" class="form-input" required>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" class="form-input" required>
+                            </div>
+                             <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <input type="email" id="email" name="email" class="form-input" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="requirement" class="block text-sm font-medium text-gray-700 mb-1">
+                                Your Requirement (Please list items and quantity)
+                            </label>
+                            <textarea id="requirement" name="requirement" rows="5" class="form-input" required></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" id="submit-button" class="w-full cta-button">
+                                Send Inquiry
+                            </button>
+                        </div>
+                    </form>
+                    
+                </div>
+                <!-- Form submission message box -->
+                <div id="form-message" class="hidden mt-6 p-4 rounded-lg text-center font-medium"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 mt-12 lg:mt-16 py-10">
+        <div class="container mx-auto px-6 text-center">
+            <p class="font-semibold text-lg text-white">Vyshnov Traders</p>
+            <p class="text-sm mt-2">&copy; 2025 Vyshnov Traders. All Rights Reserved.</p>
+            <p class="text-sm mt-1">Your Trusted Partner for Industrial Supplies</p>
+        </div>
+    </footer>
+
+    <!-- ======================================================= -->
+    <!-- UPDATED JAVASCRIPT BLOCK (NEW FORM LOGIC) -->
+    <!-- ======================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Page Navigation Logic ---
+            const pages = document.querySelectorAll('.page-content');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mobileNavLinks = document.querySelectorAll('.nav-link-mobile');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const allNavElements = document.querySelectorAll('[data-page]');
+
+            function showPage(pageId) {
+                pages.forEach(page => page.classList.remove('active'));
+                const targetPage = document.getElementById('page-' + pageId);
+                if (targetPage) targetPage.classList.add('active');
+
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.dataset.page === pageId);
+                });
+                
+                mobileNavLinks.forEach(link => {
+                    link.classList.toggle('font-semibold', link.dataset.page === pageId);
+                    link.classList.toggle('text-blue-600', link.dataset.page === pageId);
+                });
+
+                window.scrollTo(0, 0);
+            }
+
+            function closeMenu() {
+                mobileMenu.classList.add('hidden');
+            }
+
+            allNavElements.forEach(element => {
+                element.addEventListener('click', (event) => {
+                    event.preventDefault(); 
+                    const pageId = element.dataset.page;
+                    showPage(pageId);
+                    if (element.classList.contains('nav-link-mobile') || element.closest('#mobile-menu')) {
+                        closeMenu();
+                    }
+                });
+            });
+
+            mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+            // Show home page on load
+            showPage('home');
+
+            // --- NEW Contact Form Logic ---
+            const contactForm = document.getElementById('contact-form');
+            const submitButton = document.getElementById('submit-button');
+            const messageBox = document.getElementById('form-message');
+            
+            // 1. PASTE YOUR FORMSPREE URL HERE
+            const formSpreeURL = 'https://formspree.io/f/mjkpvbwb'; 
+
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault(); // Stop the form from refreshing the page
+                
+                // Show a "sending..." state
+                submitButton.disabled = true;
+                submitButton.textContent = 'Sending...';
+                messageBox.classList.add('hidden');
+
+                const formData = new FormData(contactForm);
+                
+                try {
+                    const response = await fetch(formSpreeURL, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (response.ok) {
+                        // Success!
+                        messageBox.textContent = 'Thank you for your inquiry! We will get back to you shortly.';
+                        messageBox.classList.remove('hidden', 'bg-red-100', 'text-red-700');
+                        messageBox.classList.add('bg-green-100', 'text-green-700');
+                        contactForm.reset();
+                    } else {
+                        // Server error
+                        throw new Error('Form submission failed');
+                    }
+                } catch (error) {
+                    // Network or other error
+                    messageBox.textContent = 'Oops! Something went wrong. Please try again later.';
+                    messageBox.classList.remove('hidden', 'bg-green-100', 'text-green-700');
+                    messageBox.classList.add('bg-red-100', 'text-red-700');
+                } finally {
+                    // Re-enable the button
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'Send Inquiry';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
